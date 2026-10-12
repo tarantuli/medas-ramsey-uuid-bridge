@@ -8,9 +8,9 @@ use Medas\Core\Exceptions\BaseException;
 
 class InvalidStringGiven extends BaseException
 {
-    private \Throwable $previous;
+    private \Throwable|null $previous;
 
-    public function __construct(string $string, \Throwable $previous)
+    public function __construct(string $string, \Throwable|null $previous = null)
     {
         $this->previous = $previous;
 

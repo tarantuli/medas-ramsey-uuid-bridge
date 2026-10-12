@@ -8,9 +8,9 @@ use Medas\Core\Exceptions\BaseException;
 
 class InvalidBytesGiven extends BaseException
 {
-    private \Throwable $previous;
+    private \Throwable|null $previous;
 
-    public function __construct(string $bytes, \Throwable $previous)
+    public function __construct(string $bytes, \Throwable|null $previous = null)
     {
         $this->previous = $previous;
 

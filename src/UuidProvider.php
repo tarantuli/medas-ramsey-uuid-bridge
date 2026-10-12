@@ -10,41 +10,33 @@ use Medas\Core\{
     Interfaces\Uuid as UuidInterface,
     Interfaces\UuidProvider as UuidProviderInterface
 };
-use Ramsey\Uuid\{Uuid as RamseyUuid, UuidFactory};
+use Ramsey\Uuid\Uuid as RamseyUuid;
 
 #[Service]
 class UuidProvider implements UuidProviderInterface, ObjectToArrayHandler
 {
-    private UuidFactory $factory;
-
-    public function __construct()
-    {
-        $this->factory = new UuidFactory();
-    }
-
     public function create(): UuidInterface
     {
-        return new Uuid(RamseyUuid::uuid7());
+        return new Uuid(RamseyUuid::uuid7()->getBytes());
     }
 
     public function fromBytes(string $bytes): UuidInterface
     {
-        try {
-            return new Uuid($this->factory->fromBytes($bytes));
-        }
-        catch (\Throwable $e) {
-            throw new Exceptions\InvalidBytesGiven($bytes, $e);
-        }
+        return new Uuid($bytes);
     }
 
+    // As lenient as Ramsey's own parsing: any case, with or without hyphens, braces or a
+    // urn:uuid: prefix, as long as 32 hexadecimal digits remain. Version and variant are
+    // not checked, as Ramsey does not check them either.
     public function fromString(string $string): UuidInterface
     {
-        try {
-            return new Uuid(RamseyUuid::fromString($string));
+        $hex = str_ireplace(['urn:', 'uuid:', '{', '}', '-'], '', $string);
+
+        if (strlen($hex) !== 32 || !ctype_xdigit($hex)) {
+            throw new Exceptions\InvalidStringGiven($string);
         }
-        catch (\Throwable $e) {
-            throw new Exceptions\InvalidStringGiven($string, $e);
-        }
+
+        return new Uuid(hex2bin($hex));
     }
 
     public function toArray(object $value): array

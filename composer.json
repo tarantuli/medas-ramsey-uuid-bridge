@@ -14,7 +14,8 @@
   "require": {
     "morphp/medas-core": "^4",
     "php": "^8.4",
-    "ramsey/uuid": "^4.6"
+    "ramsey/uuid": "^4.6",
+    "ext-ctype": "*"
   },
   "require-dev": {
     "morphp/medas-object-instantiator": "^4",
