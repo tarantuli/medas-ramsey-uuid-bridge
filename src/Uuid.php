@@ -13,14 +13,21 @@ namespace Medas\RamseyUuidBridge;
 
 use Medas\Core\{Attributes\ObjectToArrayHandler, Interfaces\Uuid as MedasUuidInterface};
 
-// Kept as its 16 bytes. An id read from storage is only compared, stored and written
-// out, so it never needs a Ramsey object, whose construction parses and validates its
-// fields every time. Ramsey only generates new ones (see UuidProvider::create()).
+/**
+ * A UUID, kept as its 16 bytes. An id from a database is mostly compared, stored and printed, and none of that needs an
+ * object of `ramsey/uuid`, which takes more time to create.
+ *
+ * @assumes The bytes are a real UUID. Only their number is checked, so any 16 bytes are accepted.
+ * @see UuidProvider
+ */
 #[ObjectToArrayHandler(UuidProvider::class)]
 readonly class Uuid implements MedasUuidInterface
 {
     private const int BYTE_LENGTH = 16;
 
+    /**
+     * @throws Exceptions\InvalidBytesGiven When there aren't exactly 16 bytes.
+     */
     public function __construct(
         private string $bytes,
     )
@@ -30,7 +37,7 @@ readonly class Uuid implements MedasUuidInterface
         }
     }
 
-    // The canonical form, as Ramsey writes it: lowercase, hyphens after 8, 12, 16 and 20 digits
+    /** Returns the usual form, in lower case and with hyphens. */
     public function __toString(): string
     {
         $hex = bin2hex($this->bytes);
