@@ -125,3 +125,11 @@ No configuration is required. Once the package is registered, all services that 
 **UUID v7** — `UuidProvider::create()` generates UUID version 7, which is time-ordered. This means new UUIDs sort chronologically and are efficient as clustered index keys in MySQL (`BINARY(16)`) or SQLite (`blob`). Unlike UUID v4 (random), v7 UUIDs avoid index fragmentation on high-write tables.
 
 **Binary storage** — UUIDs are stored as raw 16-byte binary values, not as 36-character strings. This halves storage size and speeds up indexed lookups. The entity manager handles the conversion transparently; no manual encoding is needed in application code.
+
+## License
+
+Copyright (c) Patrick Morpey
+
+This package is licensed under the [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/); see the `LICENSE` file.
+In short: you may use it in any project, commercial or otherwise. If you distribute modified versions of these files,
+those files must stay under the MPL 2.0 with their copyright notices intact.
