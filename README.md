@@ -6,7 +6,7 @@ Part of the [Medas framework](https://github.com/tarantuli/medas-core).
 
 Bridges `ramsey/uuid` with the Medas framework's `Uuid` and `UuidProvider` interfaces. This package is the standard UUID implementation used across the framework — it is required by `medas-entity-manager`, `medas-pdo-storage`, and `medas-object-to-array-serializer` whenever UUID-typed entity properties are in use.
 
-`Uuid` wraps a `ramsey/uuid` `UuidInterface` and implements the framework's `Medas\Core\Interfaces\Uuid` contract, exposing `__toString()` (standard hyphenated format) and `toBytes()` (16-byte binary string). It is annotated with `#[ObjectToArrayHandler(UuidProvider::class)]` so `medas-object-to-array-serializer` automatically delegates its serialization to `UuidProvider`.
+`Uuid` holds the 16 bytes of a UUID, without an object of `ramsey/uuid`, and implements the framework's `Medas\Core\Interfaces\Uuid` contract, exposing `__toString()` (standard hyphenated format) and `toBytes()` (16-byte binary string). It is annotated with `#[ObjectToArrayHandler(UuidProvider::class)]` so `medas-object-to-array-serializer` automatically delegates its serialization to `UuidProvider`.
 
 `UuidProvider` implements both `UuidProviderInterface` and `ObjectToArrayHandler`:
 
@@ -14,7 +14,7 @@ Bridges `ramsey/uuid` with the Medas framework's `Uuid` and `UuidProvider` inter
 |------------------------------|------------------------------------------------------------------------|
 | `create()`                   | Generates a new UUID v7 (time-ordered) via `Ramsey\Uuid\Uuid::uuid7()` |
 | `fromBytes(string $bytes)`   | Reconstructs a `Uuid` from a 16-byte binary string                     |
-| `fromString(string $string)` | Reconstructs a `Uuid` from a hyphenated UUID string                    |
+| `fromString(string $string)` | Creates a `Uuid` from text, with or without hyphens, in any case       |
 | `toArray(object $value)`     | Serializes a `Uuid` to `[$binaryBytes]` for storage                    |
 | `toObject(array $value)`     | Deserializes `[$binaryBytes]` back to a `Uuid`                         |
 
